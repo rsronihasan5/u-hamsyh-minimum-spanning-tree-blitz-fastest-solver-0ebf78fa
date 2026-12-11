@@ -10,13 +10,12 @@ def main():
             break
     with open('/input/' + fname, 'rb') as f:
         data = f.read()
-    nums = list(map(int, data.split()))
-    n = nums[0]
+    it = map(int, data.split())
+    n = next(it)
     if n == 1:
         ans = 0
     else:
-        it = iter(nums)
-        next(it); next(it)
+        next(it)  # m
         edges = list(zip(it, it, it))  # (u, v, w) triples
         edges.sort(key=itemgetter(2))
         par = list(range(n))
